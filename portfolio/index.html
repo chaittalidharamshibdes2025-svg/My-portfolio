@@ -1,0 +1,1785 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chaittali Dharamshi | Portfolio
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
+</title>
+
+<style>
+
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=DM+Sans:wght@400;500;600;700;800&display=swap');
+
+  /* =====================================
+   VISIBLE DECORATIVE ANIMATIONS
+   ===================================== */
+
+/* Darker, more visible textured pink portrait backdrop */
+.hero-art::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  width: 90%;
+  height: 82%;
+  right: 3%;
+  top: 6%;
+  border-radius: 48% 52% 44% 56% / 55% 45% 55% 45%;
+
+  background:
+    radial-gradient(circle, #a91f50 2px, transparent 2.5px)
+    0 0 / 9px 9px,
+    radial-gradient(
+      ellipse at center,
+      #f39bb8 0%,
+      #e85a89 65%,
+      #d83b70 100%
+    );
+
+  animation: portrait-bg-move 6s ease-in-out infinite !important;
+}
+
+/* Make the existing dots darker and easier to see */
+.halftone {
+  background-image: radial-gradient(
+    #bd2459 2.2px,
+    transparent 2.6px
+  ) !important;
+  background-size: 9px 9px !important;
+  opacity: 1 !important;
+}
+
+/* Small stars gently move in place */
+.star,
+.contact-star {
+  animation: gentle-float 3.5s ease-in-out infinite !important;
+}
+
+.star.s2,
+.contact-star.two {
+  animation-delay: .8s !important;
+}
+
+.contact-star.three {
+  animation-delay: 1.3s !important;
+}
+
+.contact-star.four {
+  animation-delay: .5s !important;
+}
+
+/* About section decorative elements */
+.about-star {
+  animation: gentle-float 3.8s ease-in-out infinite !important;
+}
+
+.about-star.b {
+  animation-delay: .7s !important;
+}
+
+.about-star.c {
+  animation-delay: 1.2s !important;
+}
+
+.about-rays,
+.contact-rays {
+  animation: gentle-turn 5s ease-in-out infinite !important;
+}
+
+.scribble,
+.contact-scribble {
+  animation: gentle-sway 4.5s ease-in-out infinite !important;
+}
+
+/* Three little colour dots */
+.dots i {
+  animation: gentle-pulse 2.5s ease-in-out infinite !important;
+}
+
+.dots i:nth-child(2) {
+  animation-delay: .4s !important;
+}
+
+.dots i:nth-child(3) {
+  animation-delay: .8s !important;
+}
+
+/* Name sparkle */
+.wordmark .spark {
+  animation: gentle-turn 5s ease-in-out infinite !important;
+}
+
+/* Notebook */
+.notebook {
+  animation: notebook-float 4s ease-in-out infinite !important;
+}
+
+/* =====================================
+   ANIMATION MOVEMENTS
+   ===================================== */
+
+@keyframes gentle-float {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg);
+  }
+
+  50% {
+    transform: translateY(-8px) rotate(4deg);
+  }
+}
+
+@keyframes gentle-turn {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+
+  50% {
+    transform: rotate(8deg);
+  }
+}
+
+@keyframes gentle-sway {
+  0%, 100% {
+    transform: translateY(0) rotate(-18deg);
+  }
+
+  50% {
+    transform: translateY(-5px) rotate(-12deg);
+  }
+}
+
+@keyframes gentle-pulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+
+  50% {
+    transform: scale(.78);
+    opacity: .7;
+  }
+}
+
+@keyframes portrait-bg-move {
+  0%, 100% {
+    transform: rotate(-7deg) scale(1);
+    border-radius: 48% 52% 44% 56% / 55% 45% 55% 45%;
+  }
+
+  50% {
+    transform: rotate(-4deg) scale(1.025);
+    border-radius: 53% 47% 50% 50% / 48% 55% 45% 52%;
+  }
+}
+
+
+
+:root {
+  --paper: #f7f2e9;
+  --ink: #201f1e;
+  --pink: #ff6098;
+  --yellow: #ffd94d;
+  --blue: #8fc7ef;
+  --display: 'Fredoka', 'Arial Rounded MT Bold', sans-serif;
+  --body: 'DM Sans', Arial, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 90px;
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--body);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+.page {
+  width: min(100% - 52px, 1540px);
+  margin: auto;
+}
+
+/* NAVIGATION */
+
+.site-header {
+  position: relative;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 104px;
+  border-bottom: 1.5px solid var(--ink);
+  gap: 24px;
+}
+
+.wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-size: clamp(17px, 1.7vw, 27px);
+  font-weight: 600;
+  letter-spacing: -.02em;
+  white-space: nowrap;
+}
+
+.wordmark .spark {
+  font-size: 31px;
+  font-weight: 400;
+  display: inline-block;
+  transform-origin: center;
+  animation: spark-turn 7s ease-in-out infinite;
+}
+
+.main-nav {
+  display: flex;
+  gap: clamp(24px, 4vw, 62px);
+}
+
+.main-nav a {
+  position: relative;
+  padding: 12px 0;
+  font-size: 15px;
+  font-weight: 500;
+  text-transform: uppercase;
+}
+
+.main-nav a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 100%;
+  bottom: 5px;
+  height: 3px;
+  background: var(--pink);
+  transition: right .25s ease;
+}
+
+.main-nav a:hover::after,
+.main-nav a.active::after {
+  right: 0;
+}
+
+/* HERO */
+
+.hero {
+  min-height: min(790px, calc(100svh - 105px));
+  display: grid;
+  grid-template-columns: minmax(420px, .93fr) minmax(480px, 1.07fr);
+  align-items: end;
+  gap: 18px;
+  padding-top: 32px;
+  position: relative;
+}
+
+.hero-copy {
+  align-self: center;
+  position: relative;
+  z-index: 2;
+  padding: 35px 0 50px;
+}
+
+.hero-title {
+    max-width: 720px;
+    font-family: var(--display);
+    font-size: clamp(76px, 9.3vw, 145px);
+    line-height: 0.95;
+    letter-spacing: -0.02em;
+    font-weight: 500;
+}
+
+.hero-title span {
+  display: block;
+  width: fit-content;
+  position: relative;
+  z-index: 1;
+}
+
+.hero-title .visual::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: 112%;
+  height: 78%;
+  left: -5%;
+  top: 15%;
+  border-radius: 54% 46% 47% 53% / 50% 44% 56% 50%;
+  background: var(--pink);
+  transform: rotate(-8deg);
+  animation: wobble 8s ease-in-out infinite alternate;
+}
+
+.hero-kicker {
+  margin: 28px 0 23px;
+  font-size: clamp(15px, 1.45vw, 21px);
+  line-height: 1.55;
+}
+
+.pill-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 58px;
+  padding: 0 38px;
+  border: 1.6px solid var(--ink);
+  border-radius: 99px;
+  background: var(--paper);
+  font-size: 16px;
+  font-weight: 600;
+  text-transform: uppercase;
+  box-shadow: 0 8px 0 var(--pink);
+  transition: .2s ease;
+}
+
+.pill-button:hover {
+  transform: translateY(5px);
+  box-shadow: 0 3px 0 var(--pink);
+  background: white;
+}
+
+.pill-button .arrow {
+  font-size: 23px;
+}
+
+/* HERO DECORATIONS */
+
+.hero-art {
+  min-height: 690px;
+  position: relative;
+  display: flex;
+  align-items: end;
+  justify-content: center;
+  isolation: isolate;
+}
+
+.halftone {
+  position: absolute;
+  z-index: -2;
+  background-image: radial-gradient(#e84980 1.8px, transparent 2.05px);
+  background-size: 9px 9px;
+  opacity: 1;
+  filter: contrast(1.3);
+  mask-image: radial-gradient(ellipse at 50% 50%, #000 0 48%, transparent 72%);
+  -webkit-mask-image: radial-gradient(ellipse at 50% 50%, #000 0 48%, transparent 72%);
+}
+
+.halftone.one {
+  width: 92%;
+  height: 76%;
+  right: -2%;
+  top: 0;
+  transform: rotate(-8deg);
+}
+
+.halftone.two {
+  width: 82%;
+  height: 66%;
+  left: -6%;
+  top: 24%;
+  transform: rotate(9deg);
+}
+
+/* PORTRAIT */
+
+.portrait-wrap {
+  width: min(100%, 700px);
+  height: 690px;
+  position: relative;
+  z-index: 1;
+  margin: auto;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  animation: rise-in .9s .1s both;
+}
+
+.portrait-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.15);
+}
+
+.star {
+  position: absolute;
+  color: #ffbd00;
+  font-size: clamp(45px, 7vw, 88px);
+  animation: float 4s ease-in-out infinite;
+}
+
+.star.s1 {
+  top: 4%;
+  left: 11%;
+}
+
+.star.s2 {
+  top: 36%;
+  right: 0;
+  animation-delay: 1.2s;
+}
+
+.scribble {
+  position: absolute;
+  left: 0;
+  top: 13%;
+  font-size: 54px;
+  transform: rotate(-18deg);
+  letter-spacing: -20px;
+  animation: hero-scribble-sway 6.5s ease-in-out infinite;
+}
+
+/* ABOUT */
+
+.about-section {
+  padding: 70px 0 84px;
+}
+
+.about-panel {
+  position: relative;
+  min-height: 675px;
+  padding: clamp(55px, 7vw, 105px) clamp(34px, 10vw, 160px);
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(250px, .75fr);
+  align-items: center;
+  gap: 55px;
+  isolation: isolate;
+}
+
+.about-panel::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: var(--yellow);
+  border-radius: 17% 12% 17% 13% / 13% 18% 12% 17%;
+  transform: rotate(-.5deg);
+}
+
+.eyebrow {
+  margin-bottom: 35px;
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+}
+
+.about-copy h2 {
+  max-width: 790px;
+  margin-bottom: 34px;
+  font-family: var(--display);
+  font-size: clamp(32px, 4vw, 54px);
+  line-height: 1.11;
+  letter-spacing: -.025em;
+  font-weight: 500;
+}
+
+.about-copy p {
+  max-width: 790px;
+  margin-bottom: 30px;
+  font-size: clamp(16px, 1.55vw, 22px);
+  line-height: 1.72;
+}
+
+.exploring {
+  margin-top: 44px;
+}
+
+.exploring .eyebrow {
+  margin-bottom: 14px;
+}
+
+.exploring p {
+  font-size: clamp(16px, 1.5vw, 21px);
+  margin: 0;
+}
+
+/* NOTEBOOK */
+
+.notebook {
+  width: min(100%, 345px);
+  justify-self: center;
+  transform: rotate(-7deg);
+  animation: notebook-float 5s ease-in-out infinite;
+}
+
+.notebook svg {
+  display: block;
+  width: 100%;
+  filter: drop-shadow(10px 14px 0 rgba(32,31,30,.12));
+}
+
+/* ABOUT DECORATIONS */
+
+.about-star {
+  position: absolute;
+  color: var(--pink);
+  font-size: 75px;
+  line-height: 1;
+  animation: tiny-bob 5.2s ease-in-out infinite;
+}
+
+.about-star.b {
+  animation-delay: 1.1s;
+}
+
+.about-star.c {
+  animation-delay: 2s;
+}
+
+.about-star.a {
+  top: 9%;
+  left: 3%;
+}
+
+.about-star.b {
+  top: 22%;
+  right: 5%;
+  font-size: 58px;
+}
+
+.about-star.c {
+  bottom: 19%;
+  right: 31%;
+  color: var(--ink);
+  font-size: 34px;
+}
+
+.about-rays {
+  position: absolute;
+  right: 30%;
+  top: 18%;
+  font-size: 46px;
+  transform: rotate(15deg);
+  animation: rays-sway 6s ease-in-out infinite;
+}
+
+/* WORK SECTION */
+
+.work-section {
+  padding: 30px 0 105px;
+}
+
+.section-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 42px;
+}
+
+.section-heading h2 {
+  margin-bottom: 10px;
+  font-family: var(--display);
+  font-size: clamp(30px, 3.3vw, 44px);
+  line-height: 1;
+  letter-spacing: -.02em;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+
+.section-heading p {
+  font-size: 14px;
+}
+
+/* COLOUR DOTS */
+
+.dots {
+  display: flex;
+  gap: 9px;
+  padding-bottom: 11px;
+}
+
+.dots i {
+  width: 12px;
+  height: 12px;
+  display: block;
+  border-radius: 50%;
+  background: var(--pink);
+  animation: dot-pulse 3.2s ease-in-out infinite;
+}
+
+.dots i:nth-child(2) {
+  animation-delay: .35s;
+}
+
+.dots i:nth-child(3) {
+  animation-delay: .7s;
+}
+
+.dots i:nth-child(2) {
+  background: var(--yellow);
+}
+
+.dots i:nth-child(3) {
+  background: var(--blue);
+}
+
+/* PROJECT GRID */
+
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: 28px;
+  row-gap: 42px;
+  width: 100%;
+  max-width: 100%;
+  margin: 0 auto;
+}
+
+.project-card {
+  display: block;
+  min-width: 0;
+  cursor: pointer;
+}
+
+.project-image {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  aspect-ratio: 1.45 / 1;
+  border-radius: 17px;
+  background: #ded6ca;
+  box-shadow: 0 3px 0 rgba(32,31,30,.08);
+  isolation: isolate;
+}
+
+.project-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .55s ease, filter .4s ease;
+}
+
+.project-image::after {
+  content: "VIEW PROJECT ↗";
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  padding: 10px 13px;
+  border: 1px solid rgba(32,31,30,.3);
+  border-radius: 30px;
+  background: var(--paper);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: .08em;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: .25s ease;
+}
+
+.project-card:hover .project-image img {
+  transform: scale(1.055);
+  filter: saturate(1.08);
+}
+
+.project-card:hover .project-image::after {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.project-meta {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  padding-top: 13px;
+}
+
+.project-number {
+  flex: 0 0 25px;
+  width: 25px;
+  height: 25px;
+  display: grid;
+  place-items: center;
+  border-radius: 8px;
+  background: var(--pink);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.project-card:nth-child(2) .project-number,
+.project-card:nth-child(5) .project-number {
+  background: var(--yellow);
+}
+
+.project-card:nth-child(3) .project-number,
+.project-card:nth-child(6) .project-number {
+  background: var(--blue);
+}
+
+.project-meta strong {
+  display: block;
+  font-family: var(--display);
+  font-size: 19px;
+  line-height: 1.15;
+  font-weight: 500;
+  letter-spacing: -.02em;
+}
+
+.project-meta small {
+  display: block;
+  margin-top: 3px;
+  font-size: 12px;
+}
+
+/* PROJECT POPUPS */
+
+.project-modal {
+  position: fixed;
+  z-index: 100;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 22px;
+  background: rgba(24,22,21,.72);
+  opacity: 0;
+  visibility: hidden;
+  transition: .25s ease;
+}
+
+.project-modal:target {
+  opacity: 1;
+  visibility: visible;
+}
+
+.modal-panel {
+  position: relative;
+  width: min(720px, 100%);
+  max-height: 88vh;
+  overflow: auto;
+  padding: clamp(25px, 5vw, 48px);
+  border-radius: 22px;
+  background: var(--paper);
+  transform: translateY(18px) scale(.98);
+  transition: transform .25s ease;
+}
+
+.project-modal:target .modal-panel {
+  transform: translateY(0) scale(1);
+}
+
+.modal-close {
+  position: absolute;
+  top: 15px;
+  right: 17px;
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--pink);
+  font-size: 24px;
+  font-weight: 500;
+}
+
+.modal-panel .eyebrow {
+  margin-bottom: 10px;
+  font-size: 12px;
+}
+
+.modal-panel h3 {
+  margin: 0 45px 15px 0;
+  font-family: var(--display);
+  font-size: clamp(30px, 5vw, 46px);
+  font-weight: 500;
+  letter-spacing: -.02em;
+}
+
+.modal-panel p {
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+.modal-note {
+  display: inline-block;
+  padding: 9px 14px;
+  margin-top: 15px;
+  border-radius: 99px;
+  background: var(--yellow);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+/* CONTACT */
+
+.contact-section {
+  position: relative;
+  width: 100%;
+  min-height: 600px;
+  padding: 76px 24px 36px;
+  display: flex;
+  justify-content: center;
+  overflow: hidden;
+  background: var(--pink);
+  text-align: center;
+  border-top: 6px solid var(--paper);
+}
+
+.contact-inner {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 760px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.contact-inner .eyebrow {
+  margin-bottom: 22px;
+  font-size: 12px;
+}
+
+.contact-inner h2 {
+  max-width: 650px;
+  font-family: var(--display);
+  font-size: clamp(50px, 7.4vw, 91px);
+  line-height: .91;
+  letter-spacing: -.03em;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+
+.contact-inner .intro {
+  max-width: 470px;
+  margin: 20px 0 25px;
+  font-size: 15px;
+  line-height: 1.65;
+}
+
+.contact-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 48px;
+  padding: 0 24px;
+  border: 1.5px solid var(--ink);
+  border-radius: 11px;
+  background: var(--paper);
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: uppercase;
+  box-shadow: 0 4px 0 var(--ink);
+  transition: .2s ease;
+}
+
+.contact-button:hover {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 var(--ink);
+}
+
+.email-link {
+  margin-top: 17px;
+  font-size: 12px;
+  text-underline-offset: 3px;
+  overflow-wrap: anywhere;
+  text-decoration: underline;
+}
+
+/* SOCIAL LINKS */
+
+.socials {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 18px;
+  margin-top: auto;
+  padding-top: 105px;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.socials a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.thanks {
+  margin-top: 34px;
+  font-size: 11px;
+}
+
+/* CONTACT DECORATIONS */
+
+.contact-star {
+  position: absolute;
+  line-height: 1;
+  animation: float 4s ease-in-out infinite;
+}
+
+.contact-star.one {
+  top: 18%;
+  left: 12%;
+  color: var(--yellow);
+  font-size: 43px;
+}
+
+.contact-star.two {
+  top: 15%;
+  right: 15%;
+  color: var(--paper);
+  font-size: 48px;
+  animation-delay: 1s;
+}
+
+.contact-star.three {
+  top: 48%;
+  right: 17%;
+  color: var(--paper);
+  font-size: 29px;
+  animation-delay: 1.8s;
+}
+
+.contact-star.four {
+  top: 67%;
+  left: 20%;
+  color: var(--yellow);
+  font-size: 20px;
+  animation-delay: .5s;
+}
+
+.contact-rays {
+  position: absolute;
+  right: 17%;
+  bottom: 28%;
+  color: var(--yellow);
+  font-size: 43px;
+  transform: rotate(15deg);
+  animation: rays-sway 6.5s ease-in-out infinite;
+}
+
+.contact-scribble {
+  position: absolute;
+  left: 12%;
+  top: 48%;
+  color: var(--paper);
+  font-size: 38px;
+  transform: rotate(-25deg);
+  animation: contact-scribble-sway 7s ease-in-out infinite;
+}
+
+/* ANIMATIONS */
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0) rotate(0);
+  }
+  50% {
+    transform: translateY(-6px) rotate(4deg);
+  }
+}
+
+@keyframes wobble {
+  from {
+    transform: rotate(-8deg) scale(1);
+  }
+  to {
+    transform: rotate(-6deg) scale(1.025);
+  }
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes notebook-float {
+  0%, 100% {
+    transform: rotate(-7deg) translateY(0);
+  }
+  50% {
+    transform: rotate(-5deg) translateY(-6px);
+  }
+}
+
+@keyframes tiny-bob {
+  0%, 100% {
+    transform: translateY(0) rotate(0);
+  }
+  50% {
+    transform: translateY(-5px) rotate(3deg);
+  }
+}
+
+@keyframes hero-scribble-sway {
+  0%, 100% {
+    transform: rotate(-18deg) translateY(0);
+  }
+  50% {
+    transform: rotate(-15deg) translateY(-4px);
+  }
+}
+
+@keyframes contact-scribble-sway {
+  0%, 100% {
+    transform: rotate(-25deg) translateY(0);
+  }
+  50% {
+    transform: rotate(-21deg) translateY(-4px);
+  }
+}
+
+@keyframes rays-sway {
+  0%, 100% {
+    transform: rotate(15deg) translateY(0);
+  }
+  50% {
+    transform: rotate(19deg) translateY(-4px);
+  }
+}
+
+@keyframes dot-pulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(.82);
+    opacity: .72;
+  }
+}
+
+@keyframes spark-turn {
+  0%, 100% {
+    transform: rotate(0deg) scale(1);
+  }
+  50% {
+    transform: rotate(18deg) scale(1.08);
+  }
+}
+
+/* TABLET */
+
+@media (max-width: 980px) {
+  .page {
+    width: min(100% - 38px, 1540px);
+  }
+
+  .hero {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    min-height: 650px;
+  }
+
+  .hero-title {
+    font-size: clamp(70px, 10vw, 112px);
+  }
+
+  .hero-art {
+    min-height: 560px;
+  }
+
+  .portrait-wrap {
+    height: 560px;
+  }
+
+  .about-panel {
+    padding: 65px 7vw;
+    gap: 28px;
+  }
+
+  .project-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 28px;
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 680px) {
+  html {
+    scroll-padding-top: 75px;
+  }
+
+  .page {
+    width: min(100% - 32px, 1540px);
+  }
+
+  .site-header {
+    min-height: 78px;
+    flex-wrap: wrap;
+    gap: 4px 15px;
+    padding: 17px 0 12px;
+  }
+
+  .wordmark {
+    font-size: 18px;
+  }
+
+  .wordmark .spark {
+    font-size: 24px;
+  }
+
+  .main-nav {
+    width: 100%;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .main-nav a {
+    font-size: 11px;
+    padding: 9px 0;
+  }
+
+  .hero {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    min-height: 0;
+    padding-top: 25px;
+  }
+
+  .hero-copy {
+    padding: 38px 0 5px;
+  }
+
+  .hero-title {
+    font-size: clamp(72px, 17vw, 112px);
+  }
+
+  .hero-kicker {
+    margin: 24px 0 20px;
+    font-size: 15px;
+  }
+
+  .pill-button {
+    min-height: 51px;
+    padding: 0 25px;
+    font-size: 13px;
+  }
+
+  .hero-art {
+    min-height: 390px;
+    margin-top: 5px;
+  }
+
+  .portrait-wrap {
+    height: 390px;
+    width: 100%;
+  }
+
+  .hero-art .star.s1 {
+    left: 9%;
+    top: 4%;
+  }
+
+  .hero-art .star.s2 {
+    right: 4%;
+    top: 30%;
+  }
+
+  .scribble {
+    top: 4%;
+    left: 5%;
+  }
+
+  /* ABOUT */
+
+  .about-section {
+    padding: 45px 0 65px;
+  }
+
+  .about-panel {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    min-height: 0;
+    padding: 55px 27px 65px;
+    gap: 32px;
+  }
+
+  .about-panel::before {
+    border-radius: 12% 8% 11% 8% / 7% 10% 8% 11%;
+  }
+
+  .eyebrow {
+    margin-bottom: 23px;
+    font-size: 12px;
+  }
+
+  .about-copy h2 {
+    font-size: clamp(32px, 8.5vw, 43px);
+    margin-bottom: 22px;
+  }
+
+  .about-copy p {
+    font-size: 15px;
+    line-height: 1.68;
+    margin-bottom: 20px;
+  }
+
+  .exploring {
+    margin-top: 32px;
+  }
+
+  .exploring p {
+    font-size: 15px;
+  }
+
+  .notebook {
+    width: 225px;
+    align-self: center;
+  }
+
+  .about-star.a {
+    top: 3%;
+    left: 3%;
+    font-size: 47px;
+  }
+
+  .about-star.b {
+    top: 39%;
+    right: 3%;
+    font-size: 38px;
+  }
+
+  .about-star.c,
+  .about-rays {
+    display: none;
+  }
+
+  /* WORK */
+
+  .work-section {
+    padding: 15px 0 70px;
+  }
+
+  .section-heading {
+    align-items: flex-start;
+    margin-bottom: 28px;
+  }
+
+  .section-heading h2 {
+    font-size: 29px;
+  }
+
+  .section-heading p {
+    max-width: 240px;
+    font-size: 12px;
+    line-height: 1.5;
+  }
+
+  .dots {
+    gap: 5px;
+    padding-top: 3px;
+  }
+
+  .dots i {
+    width: 9px;
+    height: 9px;
+  }
+
+  .project-grid {
+    grid-template-columns: 1fr;
+    row-gap: 35px;
+    max-width: 440px;
+  }
+
+  .project-image {
+    border-radius: 13px;
+  }
+
+  .project-meta strong {
+    font-size: 18px;
+  }
+
+  /* CONTACT */
+
+  .contact-section {
+    min-height: 565px;
+    padding-top: 69px;
+  }
+
+  .contact-inner h2 {
+    font-size: clamp(48px, 13vw, 72px);
+  }
+
+  .contact-inner .intro {
+    font-size: 13px;
+  }
+
+  .socials {
+    padding-top: 75px;
+    gap: 12px;
+    font-size: 10px;
+  }
+
+  .contact-star.one {
+    left: 5%;
+    top: 14%;
+  }
+
+  .contact-star.two {
+    right: 6%;
+    top: 13%;
+  }
+
+  .contact-star.three {
+    right: 7%;
+    top: 48%;
+  }
+
+  .contact-star.four {
+    left: 9%;
+    top: 65%;
+  }
+
+  .contact-rays {
+    right: 8%;
+    bottom: 25%;
+  }
+
+  .contact-scribble {
+    left: 4%;
+    top: 42%;
+  }
+}
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- FIRST PAGE / INTRO -->
+
+<div class="page" id="intro">
+
+  <header class="site-header">
+    <a class="wordmark" href="#intro">
+      CHAITTALI DHARAMSHI
+      <span class="spark">✳</span>
+    </a>
+
+    <nav class="main-nav">
+      <a class="active" href="#intro">Intro</a>
+      <a href="#about">About</a>
+      <a href="#work">Work</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+
+      <div class="hero-copy">
+        <h1 class="hero-title">
+          <span>Ideas</span>
+          <span>into</span>
+          <span class="visual">Visual</span>
+          <span>Stories.</span>
+        </h1>
+
+        <p class="hero-kicker">
+          Communication Designer / Visual Thinker / Creative Explorer
+        </p>
+
+        <a class="pill-button" href="#work">
+          Explore my work
+          <span class="arrow">➜</span>
+        </a>
+      </div>
+
+      <div class="hero-art">
+        <div class="halftone one"></div>
+        <div class="halftone two"></div>
+
+        <span class="star s1">★</span>
+        <span class="star s2">★</span>
+        <span class="scribble">⌁ 〰</span>
+
+        <div class="portrait-wrap">
+          <img src="images/portrait.png" alt="Chaittali Dharamshi portrait">
+        </div>
+      </div>
+
+    </section>
+  </main>
+</div>
+
+<!-- SECOND PAGE / ABOUT -->
+
+<section class="about-section page" id="about">
+
+  <div class="about-panel">
+
+    <span class="about-star a">★</span>
+    <span class="about-star b">✦</span>
+    <span class="about-star c">✦</span>
+    <span class="about-rays">〢〰</span>
+
+    <div class="about-copy">
+
+      <p class="eyebrow">A little about me</p>
+
+      <h2>
+        Hi! I'm Chaittali –
+        <br>
+        a communication design student who loves turning ideas into visuals.
+      </h2>
+
+      <p>
+        I'm interested in graphic design, illustration, typography and visual storytelling.
+        I enjoy experimenting with colours, layouts and concepts to create meaningful designs.
+      </p>
+
+      <div class="exploring">
+        <p class="eyebrow">Currently exploring:</p>
+        <p>Branding • Editorial • Illustration • Visual Communication</p>
+      </div>
+
+    </div>
+
+    <!-- NOTEBOOK ILLUSTRATION -->
+
+    <div class="notebook">
+      <svg viewBox="0 0 370 470" role="img" aria-label="Pink notebook illustration">
+
+        <g transform="rotate(-2 185 235)">
+
+          <rect x="35" y="40" width="292" height="390" rx="18"
+            fill="#fffaf0" stroke="#24201e" stroke-width="3"
+            transform="translate(12 9)"/>
+
+          <rect x="25" y="27" width="292" height="390" rx="17"
+            fill="#ff6098" stroke="#24201e" stroke-width="4"/>
+
+          <path d="M57 44 V398" stroke="#24201e" stroke-width="3"/>
+
+          <g fill="none" stroke="#24201e" stroke-width="5" stroke-linecap="round">
+            <path d="M26 58 C-3 55 -2 82 27 82"/>
+            <path d="M26 102 C-5 98 -3 126 27 126"/>
+            <path d="M26 146 C-5 143 -3 171 27 170"/>
+            <path d="M26 190 C-5 187 -3 214 27 214"/>
+            <path d="M26 234 C-5 231 -3 259 27 258"/>
+            <path d="M26 278 C-5 275 -3 302 27 302"/>
+            <path d="M26 321 C-4 318 -3 347 27 346"/>
+            <path d="M26 365 C-3 362 -3 389 27 389"/>
+          </g>
+
+          <g fill="#f8f2e8" stroke="#24201e" stroke-width="3">
+            <ellipse cx="190" cy="156" rx="25" ry="35"/>
+            <ellipse cx="222" cy="181" rx="25" ry="35"
+              transform="rotate(70 222 181)"/>
+            <ellipse cx="208" cy="215" rx="25" ry="35"
+              transform="rotate(145 208 215)"/>
+            <ellipse cx="169" cy="211" rx="25" ry="35"
+              transform="rotate(210 169 211)"/>
+            <ellipse cx="157" cy="174" rx="25" ry="35"
+              transform="rotate(285 157 174)"/>
+          </g>
+
+          <circle cx="190" cy="185" r="18"
+            fill="#ffd94d" stroke="#24201e" stroke-width="3"/>
+
+          <path d="M190 205 Q198 263 184 307 M188 258 Q153 231 129 245 Q148 271 188 270 M186 280 Q219 244 251 258 Q235 284 187 294"
+            fill="none" stroke="#24201e" stroke-width="4"
+            stroke-linecap="round"/>
+
+          <path d="M314 302 Q344 282 322 264 Q301 263 306 287 Q313 304 331 308"
+            fill="none" stroke="#24201e" stroke-width="4"/>
+
+        </g>
+      </svg>
+    </div>
+
+  </div>
+</section>
+
+<!-- THIRD PAGE / MY WORK -->
+
+<section class="work-section page" id="work">
+
+  <div class="section-heading">
+    <div>
+      <h2>A few things I've made</h2>
+      <p>A collection of ideas, experiments and visual stories.</p>
+    </div>
+
+    <div class="dots">
+      <i></i>
+      <i></i>
+      <i></i>
+    </div>
+  </div>
+
+  <!-- SIX PROJECT CARDS -->
+
+  <div class="project-grid">
+
+    <a class="project-card" href="#project-01">
+      <div class="project-image">
+        <img src="images/Project 1.png" alt="Visual Identity">
+      </div>
+      <div class="project-meta">
+        <span class="project-number">01</span>
+        <span>
+          <strong>Product Advertisement </strong>
+          <small>Branding &amp; identity</small>
+        </span>
+      </div>
+    </a>
+
+    <a class="project-card" href="#project-02">
+      <div class="project-image">
+        <img src="images/Project 2.png" alt="Editorial design project">
+      </div>
+      <div class="project-meta">
+        <span class="project-number">02</span>
+        <span>
+          <strong>Cover Design</strong>
+          <small>Layout &amp; typography</small>
+        </span>
+      </div>
+    </a>
+
+    <a class="project-card" href="#project-03">
+      <div class="project-image">
+        <img src="images/Project 3.png" alt="Illustration project">
+      </div>
+      <div class="project-meta">
+        <span class="project-number">03</span>
+        <span>
+          <strong>Illustration</strong>
+          <small>Photo collage &amp; visual storytelling</small>
+        </span>
+      </div>
+    </a>
+
+    <a class="project-card" href="#project-04">
+      <div class="project-image">
+        <img src="images/Project 4.png" alt="Poster design project">
+      </div>
+      <div class="project-meta">
+        <span class="project-number">04</span>
+        <span>
+          <strong>Poster Design</strong>
+          <small>Type &amp; composition</small>
+        </span>
+      </div>
+    </a>
+
+    <a class="project-card" href="#project-05">
+      <div class="project-image">
+        <img src="images/Project 5.png" alt="Publication design project">
+      </div>
+      <div class="project-meta">
+        <span class="project-number">05</span>
+        <span>
+          <strong>Publication Design</strong>
+          <small>Books &amp; print</small>
+        </span>
+      </div>
+    </a>
+
+    <a class="project-card" href="#project-06">
+      <div class="project-image">
+        <img src="images/Project 6.png" alt="Visual communication project">
+      </div>
+      <div class="project-meta">
+        <span class="project-number">06</span>
+        <span>
+          <strong>Visual Communication</strong>
+          <small>Ideas &amp; storytelling</small>
+        </span>
+      </div>
+    </a>
+
+  </div>
+</section>
+
+<!-- PROJECT POPUP WINDOWS -->
+
+<section class="project-modal" id="project-01">
+  <div class="modal-panel">
+    <a class="modal-close" href="#work">×</a>
+    <p class="eyebrow">01 / Branding &amp; identity</p>
+    <h3>Project Type: Product Advertisement & Graphic Design</h3>
+    <p>
+      A skincare advertisement concept for a blueberry-infused face wash, designed to communicate freshness, hydration, and a nature-inspired skincare experience. The visual language combines blueberry imagery, botanical elements, and a cool blue palette to create a clean and refreshing product identity.
+
+The layout balances product imagery with promotional messaging, highlighting product benefits, a discount offer, and key features. Large expressive typography and clear visual hierarchy make the advertisement eye-catching while maintaining a sense of freshness and simplicity.
+    </p>
+    <span class="modal-note">
+     Design Focus: Advertising layout, product presentation, typography, colour psychology, and visual hierarchy.
+    </span>
+  </div>
+</section>
+
+<section class="project-modal" id="project-02">
+  <div class="modal-panel">
+    <a class="modal-close" href="#work">×</a>
+    <p class="eyebrow">02 / Layout &amp; typography</p>
+    <h3>Project Type: Book Cover Design</h3>
+    <p>
+      Inspired by the classic film The Red Shoes, this book cover explores ambition, obsession, passion, and the pursuit of perfection through a dramatic visual narrative. The ballerina illustration becomes the central element, representing both the beauty and the intensity of the world of dance.
+
+A striking combination of black, crimson red, and warm cream creates a theatrical atmosphere. Flowing ribbons move across the cover and connect the front, spine, and back, symbolising entanglement, desire, and the character's emotional struggle. Elegant serif typography adds a timeless and dramatic quality to the design.
+    </p>
+    <span class="modal-note">
+      Design Focus: Cover design, illustration, typography, colour contrast, and visual narrative.
+    </span>
+  </div>
+</section>
+
+<section class="project-modal" id="project-03">
+  <div class="modal-panel">
+    <a class="modal-close" href="#work">×</a>
+    <p class="eyebrow">03 / Photo collage &amp; visual storytelling</p>
+    <h3>Project Type: Photo Collage composition</h3>
+    <p>
+      Inspired by the energy and diversity of Mumbai, this poster captures the city through a visual collage of its architecture, street food, landmarks, transport, and everyday life. The composition brings together different fragments of the city to reflect its layered identity and vibrant atmosphere.
+
+Bold yellow typography acts as the focal point against a rich mixture of blues, sunset tones, and photographic textures. The overlapping imagery creates a sense of movement, nostalgia, and urban chaos, celebrating Mumbai as a city of ambition, culture, and dreams.
+    </p>
+    <span class="modal-note">
+     Design Focus: Photo collage, colour composition, typography, visual storytelling, and cultural identity.
+    </span>
+  </div>
+</section>
+
+<section class="project-modal" id="project-04">
+  <div class="modal-panel">
+    <a class="modal-close" href="#work">×</a>
+    <p class="eyebrow">04 / Type &amp; composition</p>
+    <h3>Project Type: Fictional Film Poster Design</h3>
+    <p>
+     Project Type: Fictional Film Poster Design
+
+A fictional prehistoric adventure poster designed to transport viewers into a world where dinosaurs dominate a mysterious jungle. The artwork combines dense tropical foliage, dramatic creatures, and fiery visual elements to create a sense of danger, suspense, and discovery.
+
+A dark green palette establishes the atmosphere, while glowing orange fire creates contrast and directs attention through the composition. Bold, rugged typography reinforces the adventurous theme, making the poster feel like a promotional visual for an immersive cinematic experience.
+    </p>
+    <span class="modal-note">
+      Design Focus: Digital compositing, atmosphere, colour grading, visual effects, and cinematic composition.
+    </span>
+  </div>
+</section>
+
+<section class="project-modal" id="project-05">
+  <div class="modal-panel">
+    <a class="modal-close" href="#work">×</a>
+    <p class="eyebrow">05 / Books &amp; print</p>
+    <h3>Project Type: Children's Book Cover Design</h3>
+    <p>
+      A playful educational book cover designed to introduce young readers to the mysteries hidden beneath the Earth's surface. The concept transforms a scientific subject into an exciting adventure, using a colourful cutaway illustration of the planet to reveal its inner layers.
+
+A deep blue, star-filled background creates a sense of exploration and discovery, while bright yellow typography and friendly illustrated characters make the book feel welcoming and engaging for children. The front and back cover work together to create a cohesive visual identity that invites young readers to explore what lies beneath their feet.
+    </p>
+    <span class="modal-note">
+      Design Focus: Children's visual communication, illustration, colour, typography, and educational storytelling.
+    </span>
+  </div>
+</section>
+
+<section class="project-modal" id="project-06">
+  <div class="modal-panel">
+    <a class="modal-close" href="#work">×</a>
+    <p class="eyebrow">06 / Ideas &amp; storytelling</p>
+    <h3>Project Type: Film infography Poster Design</h3>
+    <p>
+      A cinematic infography poster inspired by RRR, combining storytelling with structured visual information. The composition brings together character portraits, production details, film milestones, and release information within a dramatic visual layout.
+
+Using a dark background, warm earthy tones, and contrasting typography, the design captures the film's intense atmosphere while balancing dense information with visual hierarchy. Connecting lines and character callouts guide the viewer through the poster, making it both an engaging visual and an informative piece.
+    </p>
+    <span class="modal-note">
+      Design Focus: Information hierarchy, editorial layout, typography, image composition, and storytelling.
+    </span>
+  </div>
+</section>
+
+<!-- FOURTH PAGE / CONTACT -->
+
+<footer class="contact-section" id="contact">
+
+  <span class="contact-star one">★</span>
+  <span class="contact-star two">✿</span>
+  <span class="contact-star three">★</span>
+  <span class="contact-star four">✦</span>
+  <span class="contact-rays">〢〰</span>
+  <span class="contact-scribble">↝</span>
+
+  <div class="contact-inner">
+
+    <p class="eyebrow">Have a project in mind?</p>
+
+    <h2>
+      Let's make
+      <br>
+      something
+      <br>
+      great.
+    </h2>
+
+    <p class="intro">
+      Have an idea, collaboration or just want to say hello?
+      I'd love to hear from you.
+    </p>
+
+    <a class="contact-button"
+       href="mailto:chaittali.dharamshi.bdes2025@atlasskilltech.university">
+      Get in touch
+      <span>➜</span>
+    </a>
+
+    <a class="email-link"
+       href="mailto:chaittali.dharamshi.bdes2025@atlasskilltech.university">
+      chaittali.dharamshi.bdes2025@atlasskilltech.university
+    </a>
+
+    <nav class="socials">
+      <a href="https://www.instagram.com/chaittali_21/" target="_blank" rel="noopener noreferrer">Instagram</a>
+      <span>|</span>
+      <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <span>|</span>
+      <a href="https://www.behance.net/" target="_blank" rel="noopener noreferrer">Behance</a>
+    </nav>
+
+    <p class="thanks">Thanks for scrolling! </p>
+
+  </div>
+</footer>
+
+</body>
+</html>
